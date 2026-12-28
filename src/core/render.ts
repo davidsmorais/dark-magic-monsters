@@ -6,9 +6,9 @@ function shape(p: MonsterPart): string {
   if (p.kind === 'body') {
     // The transform applies scaleX/scaleY, so the outline is drawn unscaled.
     const { rx, ry } = bodyRadii({ variant: p.variant, scaleX: 1, scaleY: 1 });
-    const top = p.variant === 'pear' ? .76 : 1, low = p.variant === 'pear' ? 1.12 : p.variant === 'blob' ? 1.08 : 1, k = .55;
-    const dent = p.variant === 'bean' ? .8 : 1;
-    return `<path d="M 0 ${-ry} C ${rx*k*top} ${-ry}, ${rx*top*dent} ${-ry*k}, ${rx*dent} 0 C ${rx*low*dent} ${ry*k}, ${rx*k*low} ${ry}, 0 ${ry} C ${-rx*k*low} ${ry}, ${-rx*low} ${ry*k}, ${-rx} 0 C ${-rx*top} ${-ry*k}, ${-rx*k*top} ${-ry}, 0 ${-ry} Z" fill="${fill}" stroke="${stroke}" stroke-width="3.2" stroke-linejoin="round"/><path d="M ${-rx*.68*top} ${-ry*.25} Q ${-rx*.55} ${-ry*.8} ${-rx*.08} ${-ry*.86} Q ${-rx*.42} ${-ry*.62} ${-rx*.68*top} ${-ry*.25}" fill="#FFFFFF" opacity=".25"/>`;
+    const top = p.variant === 'pear' ? .76 : p.variant === 'blob' ? .9 : 1, low = p.variant === 'pear' ? 1.12 : p.variant === 'blob' ? 1.22 : 1, k = .55;
+    const dent = p.variant === 'bean' ? .68 : 1;
+    return `<path d="M 0 ${-ry} C ${rx*k*top} ${-ry}, ${rx*top} ${-ry*k}, ${rx*dent} 0 C ${rx*low} ${ry*k}, ${rx*k*low} ${ry}, 0 ${ry} C ${-rx*k*low} ${ry}, ${-rx*low} ${ry*k}, ${-rx} 0 C ${-rx*top} ${-ry*k}, ${-rx*k*top} ${-ry}, 0 ${-ry} Z" fill="${fill}" stroke="${stroke}" stroke-width="3.2" stroke-linejoin="round"/><path d="M ${-rx*.68*top} ${-ry*.25} Q ${-rx*.55} ${-ry*.8} ${-rx*.08} ${-ry*.86} Q ${-rx*.42} ${-ry*.62} ${-rx*.68*top} ${-ry*.25}" fill="#FFFFFF" opacity=".25"/>`;
   }
   if (p.kind === 'eye') {
     const pupil = p.variant === 'slit' ? '<ellipse cy="1" rx="1.6" ry="6.5" fill="#292333"/>' : p.variant === 'star' ? '<path d="M 0 -5 L 1.4 -0.4 L 5 1 L 1.4 2.4 L 0 7 L -1.4 2.4 L -5 1 L -1.4 -0.4 Z" fill="#292333"/>' : '<ellipse cy="1" rx="3.6" ry="4.8" fill="#292333"/>';

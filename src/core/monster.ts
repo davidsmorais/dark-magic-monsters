@@ -19,7 +19,9 @@ function place(kind: MonsterPartKind, index: number, body: MonsterPart, canvas: 
   const rad = angle * Math.PI / 180;
   // Horns, spikes and fins point away from the body; limbs hang in their natural direction.
   const turn = kind === 'horn' || kind === 'spike' ? side * angle : kind === 'fin' ? side * (angle - 70) : 0;
-  return { ...at(side * Math.sin(rad) * rx * .9, -Math.cos(rad) * ry * .9), turn };
+  // Horns and spikes sit on the outline so they are not swallowed by the body.
+  const reach = kind === 'horn' || kind === 'spike' ? 1.06 : .9;
+  return { ...at(side * Math.sin(rad) * rx * reach, -Math.cos(rad) * ry * reach), turn };
 }
 function part(kind: MonsterPartKind, index: number, rng: () => number, palette: MonsterConfig['palette'], body: MonsterPart, canvas: MonsterConfig['canvas']): MonsterPart {
   const { x, y, turn } = place(kind, index, body, canvas);
@@ -41,6 +43,19 @@ export function createMonster(seed = 'muckling'): MonsterConfig {
   for (const kind of KINDS) for (let i = 0; i < counts[kind]; i++) parts.push(part(kind, i, rng, palette, body, canvas));
   if (counts.eye === 1) parts.find(p => p.kind === 'eye')!.x = body.x;
   return { v: 1, name: pick(rng, ['Muckling', 'Gloop', 'Nibblit', 'Grumble', 'Wobblebeast', 'Snorf']), seed, canvas, palette, parts, metadata: { tags: ['procedural', 'cartoon', 'dark-magic'] } };
+}
+/** A bare round body with no other anatomy, ready to be built up part by part. */
+export function createBlankMonster(seed = 'blank'): MonsterConfig {
+  const base = createMonster(seed);
+  const body = base.parts.find(p => p.kind === 'body')!;
+  return { ...base, name: 'Newling', parts: [{ ...body, variant: 'round', scaleX: 1, scaleY: 1 }] };
+}
+/** Changes the body's shape or size and moves the other parts so they stay attached. */
+export function reshapeBody(monster: MonsterConfig, patch: Partial<Pick<MonsterPart, 'variant' | 'scaleX' | 'scaleY'>>): MonsterConfig {
+  const body = monster.parts.find(p => p.kind === 'body');
+  if (!body) return monster;
+  const next = { ...body, ...patch }, from = bodyRadii(body), to = bodyRadii(next);
+  return { ...monster, parts: monster.parts.map(p => p.kind === 'body' ? next : { ...p, x: body.x + (p.x - body.x) * to.rx / from.rx, y: body.y + (p.y - body.y) * to.ry / from.ry }) };
 }
 export function sanitizeMonster(value: unknown): MonsterConfig | undefined {
   if (!value || typeof value !== 'object') return undefined;
