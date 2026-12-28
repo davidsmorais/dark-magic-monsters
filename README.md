@@ -59,8 +59,26 @@ Each part has an id, kind, variant, normalized position, rotation, independent X
 - `addPart(monster, kind)` / `removePart(monster, id)` / `updatePart(monster, id, patch)`
 - `sanitizeMonster(value)`
 - `renderMonsterSvg(monster, options?)`
+- `renderMonsterPixels(monster)` / `renderMonsterPixelSvg(monster, options?)`
 - `monsterToJson(monster, pretty?)`
 - `seededRandom(seed)`
+
+## 8-bit mode
+
+`renderMonsterPixels(monster)` draws the same `MonsterConfig` as a 96 by 96 pixel sprite. It has its own hand-drawn art for every part style in `src/core/pixel-parts.ts` and does not use the SVG renderer.
+
+- Colors snap to a NES-style palette. Each part gets a base, a shade and a highlight from one hue, plus a black outline.
+- Sprites are never scaled or rotated freely. Angles snap to 45 or 90 degrees, limbs change length by repeating rows, and parts only zoom by whole numbers.
+- There is no partial transparency. See-through parts are dithered.
+
+```ts
+import { renderMonsterPixels, renderMonsterPixelSvg } from '@dsmorais/dark-magic-monsters';
+
+const { width, height, data } = renderMonsterPixels(monster); // RGBA, ready for ImageData or a texture
+const svg = renderMonsterPixelSvg(monster, { width: 480, height: 480 });
+```
+
+In React, use `<MonsterAvatar monster={monster} pixelated />` or `monsterToPngBlob(monster, 960, { pixelated: true })`. Multiples of 96 fill the whole image. In Godot, import the 96 pixel PNG with nearest-neighbor filtering.
 
 ## Exports and Godot
 

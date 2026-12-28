@@ -1,13 +1,12 @@
 import type { MonsterConfig, MonsterPart } from './types.js';
-import { bodyRadii } from './anatomy.js';
+import { bodyCurve, bodyRadii } from './anatomy.js';
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]!));
 function shape(p: MonsterPart): string {
   const fill = esc(p.color), stroke = '#292333';
   if (p.kind === 'body') {
     // The transform applies scaleX/scaleY, so the outline is drawn unscaled.
     const { rx, ry } = bodyRadii({ variant: p.variant, scaleX: 1, scaleY: 1 });
-    const top = p.variant === 'pear' ? .76 : p.variant === 'blob' ? .9 : 1, low = p.variant === 'pear' ? 1.12 : p.variant === 'blob' ? 1.22 : 1, k = .55;
-    const dent = p.variant === 'bean' ? .68 : 1;
+    const { top, low, dent, k } = bodyCurve(p.variant);
     return `<path d="M 0 ${-ry} C ${rx*k*top} ${-ry}, ${rx*top} ${-ry*k}, ${rx*dent} 0 C ${rx*low} ${ry*k}, ${rx*k*low} ${ry}, 0 ${ry} C ${-rx*k*low} ${ry}, ${-rx*low} ${ry*k}, ${-rx} 0 C ${-rx*top} ${-ry*k}, ${-rx*k*top} ${-ry}, 0 ${-ry} Z" fill="${fill}" stroke="${stroke}" stroke-width="3.2" stroke-linejoin="round"/><path d="M ${-rx*.68*top} ${-ry*.25} Q ${-rx*.55} ${-ry*.8} ${-rx*.08} ${-ry*.86} Q ${-rx*.42} ${-ry*.62} ${-rx*.68*top} ${-ry*.25}" fill="#FFFFFF" opacity=".25"/>`;
   }
   if (p.kind === 'eye') {
