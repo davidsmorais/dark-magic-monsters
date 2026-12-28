@@ -1,0 +1,15 @@
+{
+  "name": "@dsmorais/dark-magic-monsters",
+  "version": "0.1.0",
+  "description": "Composable, seedable 2D procedural monster creator with SVG rendering and Godot-friendly JSON exports.",
+  "license": "MIT",
+  "author": "David Morais <david@davidmorais.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./react": { "types": "./dist/react/index.d.ts", "import": "./dist/react/index.js" }, "./builder.css": "./src/react/builder.css" },
+  "files": ["dist", "src", "godot", "README.md", "LICENSE"],
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit", "test": "vitest run", "dev": "vite --host 0.0.0.0" },
+  "peerDependencies": { "react": ">=18" },
+  "devDependencies": { "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.3.4", "react": "^18.3.1", "react-dom": "^18.3.1", "typescript": "^5.7.2", "vite": "^6.0.5", "vitest": "^2.1.8" }
+}
