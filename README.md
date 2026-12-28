@@ -55,6 +55,7 @@ Each part has an id, kind, variant, normalized position, rotation, independent X
 
 - `createMonster(seed?)`
 - `createBlankMonster(seed?)` / `reshapeBody(monster, patch)`
+- `cyclePart(monster, id, step?)`
 - `addPart(monster, kind)` / `removePart(monster, id)` / `updatePart(monster, id, patch)`
 - `sanitizeMonster(value)`
 - `renderMonsterSvg(monster, options?)`
